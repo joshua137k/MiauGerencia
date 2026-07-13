@@ -1,0 +1,395 @@
+.banner-orange {
+    background-color: #c86f45;
+    padding: 25px 0;
+    text-align: center;
+    width: 100%;
+}
+
+.banner-orange h2 {
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 40px;
+    min-height: 60vh;
+}
+
+
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+}
+
+.section-header-flex h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.section-header-flex p {
+    color: #555;
+}
+
+.btn-new {
+    background-color: #c86f45;
+    color: #fff;
+    border: 0;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: .9rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background .3s;
+}
+
+.btn-new:hover {
+    background-color: #b05e3b;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 40px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 15px 20px;
+    font-weight: 700;
+    color: #000;
+    border-bottom: 2px solid #eee;
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #fff;
+}
+
+.data-table td {
+    padding: 15px 20px;
+    font-size: .95rem;
+    color: #333;
+    vertical-align: middle;
+}
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: .8rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge.money {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.badge.goods {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #bbdefb;
+}
+
+.status {
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.status.received {
+    color: #82b3a4;
+}
+
+.btn-icon:hover,.status.pending {
+    color: #c86f45;
+}
+
+.btn-icon {
+    background: 0 0;
+    border: 0;
+    cursor: pointer;
+    color: #888;
+    font-size: 1.1rem;
+    transition: color .3s;
+}
+
+.page-dot,.pagination-area {
+    display: flex;
+    align-items: center;
+}
+
+.pagination-area {
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.page-dot {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid #eee;
+}
+
+.page-dot.active-orange {
+    background-color: #c86f45;
+    color: #fff;
+    border-color: #c86f45;
+}
+
+@media (max-width:768px) {
+    .section-header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .content-container {
+        padding: 0 20px;
+    }
+}
+
+
+
+.row-2 {
+    display: flex;
+    gap: 15px;
+}
+
+.row-2>div {
+    flex: 1;
+}
+
+
+
+.btn-action,.btn-cancel,.btn-confirm {
+    border: 0;
+    cursor: pointer;
+    transition: background .3s;
+}
+
+.btn-cancel {
+    background-color: #ccc;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: #333;
+    font-weight: 700;
+}
+
+.btn-cancel:hover {
+    background-color: #bbb;
+}
+
+.btn-action,.btn-confirm {
+    background-color: #c86f45;
+    color: #fff;
+}
+
+.btn-confirm {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.btn-confirm:hover {
+    background-color: #b05e3b;
+}
+
+.btn-action {
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: .9rem;
+    text-align: center;
+}
+
+
+.tools-bar {
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 300px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 15px 12px 40px;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    outline: 0;
+    transition: .3s;
+}
+
+.search-box input:focus {
+    border-color: #82b3a4;
+}
+
+
+
+.btn-mini {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .2s;
+}
+
+.btn-mini.edit {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.btn-mini.edit:hover {
+    background-color: #d6d6d6;
+}
+
+.btn-mini.delete {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+.btn-mini.delete:hover {
+    background-color: #ffcdd2;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 10px;
+}
+
+
+.view-toggle-pills {
+    display: flex;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 30px;
+    gap: 5px;
+}
+
+.pill {
+    border: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #64748b;
+    transition: 0.3s;
+    background: transparent;
+}
+
+.pill.active {
+    background: white;
+    color: #c86f45; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.finance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    border: 1px solid #eef2f6;
+    transition: transform 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
+
+.card-info span {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card-info h3 {
+    font-size: 1.6rem;
+    color: #1e293b;
+    margin-top: 5px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.chart-card h4 {
+    margin-bottom: 20px;
+    color: #334155;
+    font-size: 1.1rem;
+    text-align: left;
+    border-bottom: 2px solid #f8fafc;
+    padding-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+    .finance-summary { grid-template-columns: 1fr; }
+    .view-toggle-pills { width: 100%; justify-content: center; }
+}

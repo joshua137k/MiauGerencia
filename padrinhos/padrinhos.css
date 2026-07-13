@@ -1,0 +1,200 @@
+.data-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+.data-table tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #fff;
+}
+
+.data-table td {
+    font-size: .95rem;
+    padding: 15px;
+    vertical-align: middle;
+    color: #555;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 40px;
+}
+
+.management-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-add {
+    background-color: #82b3a4;
+    color: #fff;
+    border: 0;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-add:hover {
+    background-color: #6fa090;
+}
+
+.btn-action {
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: .9rem;
+    text-align: center;
+}
+
+.btn-action,.btn-cancel,.btn-confirm {
+    border: 0;
+    cursor: pointer;
+    transition: background .3s;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 40px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 2px solid #82b3a4;
+    color: #333;
+}
+
+.btn-delete,
+.btn-edit {
+    border: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-edit {
+    background: #f0f0f0;
+    color: #555;
+}
+
+.btn-delete {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+
+.input-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group input,
+.input-group select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: 0;
+}
+
+
+@media (max-width:600px) {
+    .input-row {
+        gap: 10px;
+    }
+
+    .input-row,
+    .management-bar {
+        flex-direction: column;
+    }
+}
+
+
+.page-dot,
+.pagination-area {
+    display: flex;
+    align-items: center;
+}
+
+.pagination-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.page-dot {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid #eee;
+}
+
+.page-dot.active-gray {
+    background-color: #82b3a4;
+    color: #fff;
+    border-color: #82b3a4;
+}
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    display: inline-block;
+}
+
+.badge-total,
+.page-dot.active-gray {
+    background-color: #82b3a4;
+}
+
+.badge-food {
+    background-color: #5d9cec;
+}
+
+.badge-health {
+    background-color: #c86f45;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.search-area input:focus {
+    border-color: #82b3a4;
+    box-shadow: 0 0 5px rgba(130, 179, 164, .3);
+}
+
+.searchable-container {
+    position: relative;
+    width: 100%;
+}
+

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Perfil de Pessoa</title>
+    <link rel="stylesheet" href="../main.css">
+    <link rel="stylesheet" href="perfilPessoa.css">
+    <link rel="stylesheet" href="/miau/versao1/static/modals.css">
+    <link rel="stylesheet" href="/miau/versao1/static/select.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="https://quatropatasefocinhos.pt/wp-content/uploads/2022/09/favicon-32x32-1.png"
+        sizes="192x192">
+<body>
+
+    <div id="header"></div>
+
+    <section class="page-banner">
+        <h2>COMUNIDADE</h2>
+    </section>
+
+    <main class="content-container">
+        <nav class="breadcrumb">
+            <a href="/miau/versao1">Painel</a> <span class="arrow">→</span>
+            <a href="/miau/versao1/comunidade/">Comunidade</a> <span class="arrow">→</span>
+            <span id="breadcrumb-nome">Perfil</span>
+        </nav>
+
+        <div class="profile-layout-v2">
+            <aside class="sidebar-identity">
+                <div class="identity-card">
+                    <div class="avatar-upload-container" onclick="abrirModalTrocarFotoDireta()">
+                        <img id="view-foto" src="placehold_dog.png" alt="Foto">
+                        <div class="avatar-overlay">
+                            <i class="fa fa-camera"></i>
+                            <span>Alterar Foto</span>
+                        </div>
+                    </div>
+                    <h1 id="view-nome_completo_title" class="person-name">Carregando...</h1>
+                    <div id="container-badges" class="badges-row"></div>
+                </div>
+
+                <div class="quick-actions-v2">
+                    <button class="btn-p btn-edit" onclick="abrirModalPessoa()"><i class="fa fa-pencil"></i> Editar Dados</button>
+                    <button class="btn-p btn-add" onclick="abrirModalNovoPapel()"><i class="fa fa-plus-circle"></i> Adicionar Papel</button>
+                    <button class="btn-p btn-del" onclick="confirmarEliminarPessoa()"><i class="fa fa-trash"></i> Eliminar</button>
+                </div>
+            </aside>
+
+            <section class="main-content-v2">
+                
+                <div class="card-info-v2">
+                    <h3><i class="fa fa-address-book"></i> Dados de Contacto</h3>
+                    <div class="grid-details">
+                        <div class="item"><span>E-mail</span><p id="view-email">-</p></div>
+                        <div class="item"><span>Telemóvel</span><p id="view-telemovel">-</p></div>
+                        <div class="item"><span>NIF</span><p id="view-nif">-</p></div>
+                        <div class="item full"><span>Morada</span><p id="view-morada">-</p></div>
+                    </div>
+                </div>
+
+                <div id="card-socio" class="card-info-v2 accent-socio" style="display:none;">
+                    <h3><i class="fa fa-id-badge"></i> Detalhes de Sócio</h3>
+                    <div class="grid-details">
+                        <div class="item"><span>Estado Quotas</span><p id="view-estado_quotas">-</p></div>
+                        <div class="item"><span>Admissão</span><p id="view-data_admissao">-</p></div>
+                    </div>
+                </div>
+
+                <div id="card-voluntario" class="card-info-v2 accent-voluntario" style="display:none;">
+                    <h3><i class="fa fa-hands-helping"></i> Voluntariado</h3>
+                    <div class="grid-details">
+                        <div class="item"><span>Função</span><p id="view-funcao">-</p></div>
+                        <div class="item"><span>Estado</span><p id="view-v_estado">-</p></div>
+                    </div>
+                </div>
+
+                <div class="side-by-side-lists">
+                    <div id="card-padrinho" class="card-info-v2" style="display:none;">
+                        <h4><i class="fa fa-heart"></i> Apadrinhamentos</h4>
+                        <div id="list-apadrinhamentos" class="mini-list"></div>
+                    </div>
+                    <div id="card-adotante" class="card-info-v2" style="display:none;">
+                        <h4><i class="fa fa-home"></i> Adoções</h4>
+                        <div id="list-adocoes" class="mini-list"></div>
+                    </div>
+                </div>
+
+                <div class="card-info-v2 history-card">
+                    <div class="history-tabs">
+                        <button class="tab-h active" onclick="switchHistory('activity')">Atividade na Associação</button>
+                        <button id="btn-tab-audit" class="tab-h" onclick="switchHistory('audit')" style="display:none;">Logs de Sistema</button>
+                    </div>
+
+                    <div id="pane-activity" class="history-pane active">
+                        <div class="timeline" id="list-activity">
+                            <p class="empty-msg">Sem atividades registadas.</p>
+                        </div>
+                    </div>
+
+                    <div id="pane-audit" class="history-pane">
+                        <div class="audit-list" id="list-audit"></div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+     <script src="/miau/versao1/static/js/CustomSelect.js"></script>
+    <script src="/miau/versao1/static/js/ModalManager.js"></script>
+    <script src="/miau/versao1/static/js/utils.js"></script>
+    <script src="perfilPessoa.js"></script>
+    <script src="/miau/versao1/static/js/insert.js"></script>
+    <script src="/miau/versao1/static/js/changeFt.js"></script>
+</body>
+</html>

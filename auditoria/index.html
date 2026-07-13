@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Auditoria</title>
+    <link rel="stylesheet" href="../main.css">
+    <link rel="stylesheet" href="auditoria.css">
+    <link rel="stylesheet" href="/miau/versao1/static/modals.css">
+    <link rel="stylesheet" href="/miau/versao1/static/tables.css">
+    <link rel="stylesheet" href="/miau/versao1/static/select.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" href="https://quatropatasefocinhos.pt/wp-content/uploads/2022/09/favicon-32x32-1.png"
+    sizes="192x192">
+</head>
+<body>
+    <div id="header"></div>
+
+    <section class="page-banner">
+        <h2>AUDITORIA DO SISTEMA</h2>
+    </section>
+
+    <main class="content-container">
+        <nav class="breadcrumb">
+            <a href="/miau/versao1">Painel</a> <span class="arrow">→</span> 
+            <span class="current">Auditoria</span>
+        </nav>
+
+        <div class="section-header">
+            <h1>Logs de Atividade</h1>
+            <p>Rastreio completo de todas as alterações efetuadas na base de dados.</p>
+        </div>
+
+        <div id="tabela-logs-container"></div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/miau/versao1/static/js/CustomSelect.js"></script>
+    <script src="/miau/versao1/static/js/ModalManager.js"></script>
+    <script src="/miau/versao1/static/js/TableManager.js"></script>
+    <script src="auditoria.js"></script>
+    <script src="/miau/versao1/static/js/insert.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<header class="main-header">
+    <div class="header-logo">
+        <a href="/miau/versao1/" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+            <img src="/miau/versao1/img/4Patas.png" alt="4 Patas & Focinhos" height="50">
+        </a>
+    </div>
+    
+    <div class="user-profile-container" id="profileContainer">
+        <div class="user-profile" onclick="toggleUserMenu(event)">
+            <span>Meu Perfil</span>
+            <div class="profile-icon">
+                <img src="https://placehold.co/40x40/333/fff?text=U" alt="User">
+            </div>
+            <i class="fa fa-chevron-down"></i>
+        </div>
+        
+        <div id="user-dropdown" class="user-dropdown">
+            <!-- Opção Ver Perfil: herda as animações e estilos dos itens do menu, mas com cor neutra -->
+            <a href="/miau/versao1/perfilPessoa/index.html" class="logout-item" style="color: #475569 !important; border-bottom: 1px solid #eee; border-radius: 8px 8px 0 0;">
+                <i class="fa fa-user"></i> Ver Perfil
+            </a>
+            <!-- Opção de Sair / Logout -->
+            <a href="javascript:void(0)" onclick="fazerLogout()" class="logout-item" style="border-radius: 0 0 8px 8px;">
+                <i class="fa fa-sign-out"></i> Sair / Logout
+            </a>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Doações</title>
+    <link rel="stylesheet" href="../main.css"> 
+    <link rel="stylesheet" href="doacoes.css"> 
+    <link rel="stylesheet" href="/miau/versao1/static/modals.css"> 
+    <link rel="stylesheet" href="/miau/versao1/static/tables.css">
+    <link rel="stylesheet" href="/miau/versao1/static/select.css">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="https://quatropatasefocinhos.pt/wp-content/uploads/2022/09/favicon-32x32-1.png" sizes="192x192">
+</head>
+<body>
+
+    <div id="header"></div>
+
+    <section class="page-banner banner-orange">
+        <h2>DOAÇÕES</h2>
+    </section>
+
+    <main class="content-container">
+        <nav class="breadcrumb">
+            <a href="/miau/versao1">Painel de Controlo</a> 
+            <span class="arrow">→</span> 
+            <span class="current">Doações</span>
+        </nav>
+
+        <div class="section-header-flex">
+            <div>
+                <h1>Registo de Doações</h1>
+                <p>Consulte as doações monetárias e de bens recebidas.</p>
+            </div>
+        </div>
+
+        <div class="management-bar" style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+            <div class="view-toggle-pills">
+                <button class="pill active" onclick="toggleDoacoesView('table')">
+                    <i class="fa fa-list"></i> Lista de Doações
+                </button>
+                <button class="pill" onclick="toggleDoacoesView('dashboard')">
+                    <i class="fa fa-bar-chart"></i> Dashboard Estatístico
+                </button>
+            </div>
+        </div>
+
+        <div id="tabela-doacoes-container"></div>
+
+        <div id="dashboard-doacoes-container" style="display:none; margin-top: 20px;">
+            
+            <div class="finance-summary" style="margin-bottom: 30px;">
+                <div class="summary-card income">
+                    <div class="card-icon" style="background:#fff5f2; color:#c86f45;"><i class="fa fa-money"></i></div>
+                    <div class="card-info">
+                        <span>Total Monetário (Ano)</span>
+                        <h3 id="resumo-dinheiro">0,00 €</h3>
+                    </div>
+                </div>
+                <div class="summary-card total">
+                    <div class="card-icon" style="background:#eef7f5; color:#82b3a4;"><i class="fa fa-gift"></i></div>
+                    <div class="card-info">
+                        <span>Total de Bens (Ano)</span>
+                        <h3 id="resumo-bens">0 Itens</h3>
+                    </div>
+                </div>
+                <div class="summary-card expense">
+                    <div class="card-icon" style="background:#fff0f0; color:#f5365c;"><i class="fa fa-clock-o"></i></div>
+                    <div class="card-info">
+                        <span>Doações Pendentes</span>
+                        <h3 id="resumo-pendentes">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card full-width">
+                <h4>Comparativo Mensal (Quantidade de Doações: Bens vs Monetárias)</h4>
+                <canvas id="chartDoacoesMensal" height="80"></canvas>
+            </div>
+            
+        </div>
+    </main>
+
+    <div id="footer"></div>
+    <div><a id="scrollUp" href="#"><i class="fa fa-angle-up"></i></a></div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/miau/versao1/static/js/CustomSelect.js"></script>
+    <script src="/miau/versao1/static/js/ModalManager.js"></script>
+    <script src="/miau/versao1/static/js/TableManager.js"></script>
+    <script src="/miau/versao1/static/js/utils.js"></script>
+    <script src="doacoes.js?v=2"></script>
+    <script src="/miau/versao1/static/js/insert.js"></script>
+
+    </script>
+</body>
+</html>

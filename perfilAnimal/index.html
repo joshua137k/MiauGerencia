@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Perfil do Animal</title>
+
+    <link rel="stylesheet" href="../main.css">
+    <link rel="stylesheet" href="perfil-animal.css">
+    <link rel="stylesheet" href="/miau/versao1/static/modals.css">
+    <link rel="stylesheet" href="/miau/versao1/static/select.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="https://quatropatasefocinhos.pt/wp-content/uploads/2022/09/favicon-32x32-1.png"
+        sizes="192x192">
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <section class="page-banner">
+        <h2>ANIMAIS</h2>
+    </section>
+
+    <main class="content-container">
+
+        <nav class="breadcrumb">
+            <a href="/miau/versao1">Painel de Controlo</a>
+            <span class="arrow">→</span>
+            <a href="/miau/versao1/animais/">Animais</a>
+            <span class="arrow">→</span>
+            <span id="breadcrumb-nome">Carregando...</span>
+            <span class="arrow">→</span>
+            <span class="current">Visualizar</span>
+        </nav>
+
+        <h1 class="animal-title" id="title-nome">NOME DO ANIMAL</h1>
+
+        <div class="profile-wrapper">
+            <aside class="profile-aside">
+                <div class="avatar-upload-container" onclick="abrirModalTrocarFotoDireta()">
+                    <img id="view-foto" src="placehold_dog.png" alt="Foto">
+                    <div class="avatar-overlay">
+                        <i class="fa fa-camera"></i>
+                        <span>Alterar Foto</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions-vertical">
+                    <button class="btn-perfil btn-editar" onclick="abrirModal()">
+                        <i class="fa fa-edit"></i> Editar Perfil
+                    </button>
+                    <button id="btn-registar-obito" class="btn-perfil" onclick="abrirModalObito()"
+                        style="background-color: #333; color: white; display: none;">
+                        <i class="fa fa-cross"></i> Registar Óbito
+                    </button>
+                    <button class="btn-perfil btn-eliminar" onclick="prepararEliminar()">
+                        <i class="fa fa-trash"></i> Eliminar Registo
+                    </button>
+                    <button class="btn-perfil" onclick="gerarPerfilPDF()"
+                        style="background-color: #c86f45; color: white;">
+                        <i class="fa fa-file-pdf-o"></i> Gerar Ficha PDF
+                    </button>
+                    <a href="../animais/index.html" class="btn-perfil btn-voltar">
+                        <i class="fa fa-arrow-left"></i> Voltar ao Painel
+                    </a>
+                </div>
+
+
+                <div class="obs-section" onclick="abrirModalObservacoes()" style="cursor: pointer;">
+                    <h3>
+                        <i class="fa fa-sticky-note"></i> Observações
+                        <small><i class="fa fa-pencil" style="margin-left: 10px; color: #14b8a6;"></i></small>
+                    </h3>
+                    <div id="view-observacoes" class="obs-display">
+                        Carregando observações...
+                    </div>
+                </div>
+            </aside>
+
+            <div class="info-sections">
+
+                <div class="info-card">
+                    <h3><i class="fa fa-id-card"></i> Identificação e Características</h3>
+                    <div class="card-grid">
+                        <div class="info-item"><label>Nome</label>
+                            <p id="view-nome">-</p>
+                        </div>
+                        <div class="info-item"><label>Espécie</label>
+                            <p id="view-especie">-</p>
+                        </div>
+                        <div class="info-item"><label>Raça</label>
+                            <p id="view-raca">-</p>
+                        </div>
+                        <div class="info-item"><label>Género</label>
+                            <p id="view-genero">-</p>
+                        </div>
+                        <div class="info-item"><label>Idade</label>
+                            <p id="view-idade">-</p>
+                        </div>
+                        <div class="info-item"><label>Cor</label>
+                            <p id="view-cor">-</p>
+                        </div>
+                        <div class="info-item"><label>Porte</label>
+                            <p id="view-porte">-</p>
+                        </div>
+                        <div class="info-item"><label>Pêlo</label>
+                            <p id="view-pelo">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card health-card">
+                    <h3><i class="fa fa-heartbeat"></i> Saúde e Bem-estar</h3>
+                    <div class="card-grid">
+                        <div class="info-item"><label>Esterilizado</label>
+                            <p id="view-esterilizado">-</p>
+                        </div>
+                        <div class="info-item"><label>Doença?</label>
+                            <p id="view-tem_doenca">-</p>
+                        </div>
+                        <div class="info-item" id="item-causa-morte" style="display:none;"><label>Causa da Morte</label>
+                            <p id="view-causa_morte">-</p>
+                        </div>
+                        <div class="info-item" id="item-data-obito" style="display:none;"><label>Data do Óbito</label>
+                            <p id="view-data_obito">-</p>
+                        </div>
+                        <div class="info-item"><label>Data Esterilização</label>
+                            <p id="view-data_esterilizacao">-</p>
+                        </div>
+                        <div class="info-item"><label>Local Esterilização</label>
+                            <p id="view-local_esterilizacao">-</p>
+                        </div>
+                        <div class="info-item"><label>Data de Entrada</label>
+                            <p id="view-data_entrada">-</p>
+                        </div>
+                        <div class="info-item"><label>Nº Chip</label>
+                            <p id="view-chip">-</p>
+                        </div>
+                        <div class="info-item"><label>Data do Chip</label>
+                            <p id="view-data_chip">-</p>
+                        </div>
+                        <div class="info-item"><label>Clínica Responsável</label>
+                            <p id="view-clinica_responsavel">-</p>
+                        </div>
+                        <div class="info-item"><label>Doença?</label>
+                            <p id="view-tem_doenca">-</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="info-card">
+                    <h3><i class="fa fa-map-marker"></i> Logística e Abrigo</h3>
+                    <div class="card-grid">
+                        <div class="info-item"><label>Localização (Boxe)</label>
+                            <p id="view-localizacao">-</p>
+                        </div>
+                        <div class="info-item"><label>Modo de Entrada</label>
+                            <p id="view-modo_entrada">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card" id="card-adocao">
+                    <h3><i class="fa fa-home"></i> Adoção e Apadrinhamento</h3>
+                    <div class="card-grid">
+                        <div class="info-item">
+                            <label>Estado de Adoção</label>
+                            <p id="view-adotado">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Data de Adoção</label>
+                            <p id="view-data_adocao">-</p>
+                        </div>
+                        <div class="info-item" style="grid-column: span 2;">
+                            <label>Responsável (ID e Nome)</label>
+                            <p id="view-id_adotante" style="font-weight: bold; color: #14b8a6;">-</p>
+                        </div>
+                        <div class="info-item"
+                            style="grid-column: 1 / -1; margin-top: 5px; border-top: 1px solid #f0f4f3; padding-top: 18px;">
+                            <label style="margin-bottom: 12px; display: block;">Padrinhos / Madrinhas Associados</label>
+                            <div id="view-padrinhos-lista" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                <small style="color:#999">A carregar...</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card" style="margin-top: 25px;">
+            <h3 style="border-bottom: 2px solid #f0f4f3; padding-bottom: 10px; margin-bottom: 20px;">
+                <i class="fa fa-shield"></i> Estado de Imunização (Doses Ativas)
+            </h3>
+            <div class="vax-grid" id="vax-grid">
+            </div>
+        </div>
+
+
+
+        <div class="info-card" id="card-historico-medico" style="margin-top: 25px;">
+            <h3><i class="fa fa-stethoscope"></i> Histórico de Intervenções (Medicina)</h3>
+            <button class="btn-perfil btn-editar"
+                style="width: auto; padding: 5px 15px; font-size: 0.8rem; background: #14b8a6;"
+                onclick="abrirModalVacina()">
+                <i class="fa fa-plus"></i> Registar Vacina / Ato Médico
+            </button>
+            <div class="table-responsive" style="margin-bottom: 0;">
+                <table class="data-table" style="width: 100%; font-size: 0.85rem; text-align: left;">
+                    <thead>
+                        <tr>
+                            <th style="padding: 10px; border-bottom: 2px solid #82b3a4; cursor: pointer; user-select: none;"
+                                onclick="sortHistoricoMedico('data_intervencao')">
+                                Data <span id="sort-med-data_intervencao"
+                                    style="margin-left: 5px; opacity: 1; color: #c86f45;"><i
+                                        class="fa fa-chevron-down"></i></span>
+                            </th>
+                            <th style="padding: 10px; border-bottom: 2px solid #82b3a4; cursor: pointer; user-select: none;"
+                                onclick="sortHistoricoMedico('procedimento')">
+                                Procedimento <span id="sort-med-procedimento" style="margin-left: 5px; opacity: 0.3;"><i
+                                        class="fa fa-sort"></i></span>
+                            </th>
+                            <th style="padding: 10px; border-bottom: 2px solid #82b3a4; cursor: pointer; user-select: none;"
+                                onclick="sortHistoricoMedico('veterinario')">
+                                Veterinário/Clínica <span id="sort-med-veterinario"
+                                    style="margin-left: 5px; opacity: 0.3;"><i class="fa fa-sort"></i></span>
+                            </th>
+                            <th style="padding: 10px; border-bottom: 2px solid #82b3a4; cursor: pointer; user-select: none;"
+                                onclick="sortHistoricoMedico('data_reforco')">
+                                Próxima Dose <span id="sort-med-data_reforco" style="margin-left: 5px; opacity: 0.3;"><i
+                                        class="fa fa-sort"></i></span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="view-historico-medico">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: #999;">A carregar histórico...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <div><a id="scrollUp" href="#"><i class="fa fa-angle-up"></i></a></div>
+
+
+     <div id="perfil-pdf-template"
+        style="display: none; width: 210mm; margin: 0 auto; background: white; font-family: Arial, sans-serif; box-sizing: border-box;">
+
+        <div
+            style="height: 296mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; box-sizing: border-box;">
+            <img src="/miau/versao1/img/4Patas.png" style="width: 120px; margin-bottom: 20px;">
+            <h1 style="font-size: 35px; color: #14b8a6; margin: 0;">Ficha Técnica Animal</h1>
+            <h2 id="pdf-animal-nome-capa"
+                style="font-size: 50px; color: #333; margin: 10px 0; text-transform: uppercase;">-</h2>
+            <div style="margin: 20px 0; border-top: 2px solid #eee; width: 100px;"></div>
+            <p style="color: #666; font-size: 16px;">Associação Quatro Patas e Focinhos</p>
+        </div>
+
+        <div style="padding: 15mm 20mm; box-sizing: border-box;">
+
+            <div
+                style="display: flex; gap: 30px; align-items: center; border-bottom: 3px solid #14b8a6; padding-bottom: 15px; margin-bottom: 25px;">
+                <img id="pdf-animal-foto" src=""
+                    style="width: 120px; height: 120px; border-radius: 15px; object-fit: cover; border: 4px solid #f0f0f0;">
+                <div>
+                    <h3 id="pdf-animal-nome-titulo"
+                        style="margin: 0; color: #14b8a6; font-size: 30px; text-transform: uppercase;">-</h3>
+                    <p style="margin: 0; color: #999; font-size: 14px;">ID de Registo: #<span id="pdf-id"></span></p>
+                </div>
+            </div>
+
+            <div
+                style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 15px;">
+
+                <div
+                    style="width: calc(50% - 10px); box-sizing: border-box; background: #f8fafc; padding: 15px; border-radius: 10px;">
+                    <h4
+                        style="color: #14b8a6; margin-top: 0; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">
+                        Características</h4>
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Espécie:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-especie">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Raça:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-raca">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Género:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-genero">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Idade:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-idade">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Cor:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-cor">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Porte:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-porte">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Tipo Pêlo:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-pelo">-</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div
+                    style="width: calc(50% - 10px); box-sizing: border-box; background: #f8fafc; padding: 15px; border-radius: 10px;">
+                    <h4
+                        style="color: #14b8a6; margin-top: 0; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">
+                        Saúde e Bem-estar</h4>
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Esterilizado:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-esterilizado">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Data Ester.:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-data_esterilizacao">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Local Ester.:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-local_esterilizacao">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Vacina (Data):</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-vacina">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Nº Chip:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-chip">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Clínica Resp.:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-clinica_responsavel">-</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div
+                    style="width: calc(50% - 10px); box-sizing: border-box; background: #f8fafc; padding: 15px; border-radius: 10px;">
+                    <h4
+                        style="color: #14b8a6; margin-top: 0; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">
+                        Logística e Abrigo</h4>
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Localização:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-localizacao">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Modo Entrada:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-modo_entrada">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Data Entrada:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-data_entrada">-</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div
+                    style="width: calc(50% - 10px); box-sizing: border-box; background: #f8fafc; padding: 15px; border-radius: 10px;">
+                    <h4
+                        style="color: #14b8a6; margin-top: 0; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">
+                        Adoção e Apoio</h4>
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Adotado:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-adotado">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Data Adoção:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-data_adocao">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>ID Adotante:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-id_adotante">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 3px 0;"><strong>Padrinho:</strong></td>
+                            <td style="padding: 3px 0;" id="pdf-padrinho">-</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+
+            <div style="margin-top: 20px; background: #f8fafc; padding: 15px; border-radius: 10px;">
+                <h4 style="color: #14b8a6; margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 5px;">
+                    Histórico de Intervenções Médicas
+                </h4>
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse; margin-top: 10px;">
+                    <thead>
+                        <tr style="background: #eef2f6; text-align: left;">
+                            <th style="padding: 6px; border-bottom: 2px solid #cbd5e1;">Data</th>
+                            <th style="padding: 6px; border-bottom: 2px solid #cbd5e1;">Procedimento</th>
+                            <th style="padding: 6px; border-bottom: 2px solid #cbd5e1;">Veterinário/Local</th>
+                            <th style="padding: 6px; border-bottom: 2px solid #cbd5e1;">Próxima Dose</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pdf-historico-medico">
+                    </tbody>
+                </table>
+            </div>
+
+            <div
+                style="margin-top: 20px; text-align: center; color: #ccc; font-size: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                Documento gerado automaticamente pelo Sistema Patapp em <span id="pdf-data-geracao"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/miau/versao1/static/js/CustomSelect.js"></script>
+    <script src="/miau/versao1/static/js/insert.js"></script>
+    <script src="/miau/versao1/static/js/ModalManager.js"></script>
+    <script src="/miau/versao1/static/js/utils.js"></script>
+    <script src="/miau/versao1/static/js/changeFt.js"></script>
+    <script src="perfil-animal.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+   
+</body>
+
+</html>

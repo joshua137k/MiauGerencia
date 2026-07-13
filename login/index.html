@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Login</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="icon" href="https://quatropatasefocinhos.pt/wp-content/uploads/2022/09/favicon-32x32-1.png"
+        sizes="192x192">
+</head>
+
+<body>
+
+    <a href="#" class="btn-back">Voltar ao site</a>
+
+    <main class="login-container">
+
+        <div class="logo-area">
+            <img src="/miau/versao1/img/4Patas.png" alt="Logo 4 Patas & Focinhos" class="logo-img">
+        </div>
+
+        <h1 class="app-name">PATAPP</h1>
+        <p class="app-subtitle">Aplicação para gestão animal</p>
+
+        <div class="form-wrapper">
+            <p class="instruction" id="form-msg">Insira o seu e-mail e password</p>
+
+            <form id="loginForm">
+                <div class="register-only form-group-row" style="display: none;">
+                    <input type="text" name="nome" placeholder="Nome:" class="input-field" required disabled>
+                    <input type="text" name="apelido" placeholder="Apelido:" class="input-field" required disabled>
+                </div>
+
+                <input type="text" name="username" placeholder="Nome de Utilizador:" class="input-field register-only" style="display: none;" required disabled>
+
+                <div class="email-container">
+                    <input type="email" name="email" id="emailInput" placeholder="E-mail:" class="input-field" required>
+                    <button type="button" id="btnVerifyEmail" class="btn-verify register-only" style="display: none;" onclick="enviarCodigoVerificacao()">Verificar</button>
+                </div>
+
+                <div id="verificationContainer" class="register-only" style="display: none; margin-bottom: 15px; width: 100%;">
+                    <input type="text" name="verification_code" id="verificationCode" placeholder="Código de Verificação:" class="input-field" style="margin-bottom: 5px;">
+                    <span id="timerDisplay" style="font-size: 0.8rem; color: #f5365c; font-weight: bold; display: block; text-align: left; padding-left: 15px;"></span>
+                </div>
+
+                <input type="password" name="password" placeholder="Password:" class="input-field" required>
+
+
+                <button type="submit" class="btn-enter">ENTRAR</button>
+
+            
+            </form>
+        </div>
+
+    </main>
+
+<script src="/miau/versao1/static/js/ModalManager.js"></script>
+<script>
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('form-msg');
+    let isRegister = false;
+    let countdownInterval;
+
+
+
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        try {
+            const res = await fetch(`api.php?action=login`, {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await res.json();
+
+            if (data.status === 'success') {
+                window.location.href = '/miau/versao1/index.html';
+            } else {
+                Modals.showToast(data.message || "Erro ao processar pedido.", "error");
+            }
+        } catch (err) {
+            Modals.showToast("Falha na ligação ao servidor.", "error");
+        }
+    };
+</script>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+.content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 40px; 
+}
+
+.log-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.log-action {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.action-update { background: #eef4ff; color: #5d9cec; }
+.action-insert { background: #eef7f5; color: #82b3a4; }
+.action-delete { background: #fff0f0; color: #f5365c; }
+
+/* MODAL DE DETALHES AGRUPADOS */
+.audit-detail-wrapper {
+    padding: 10px 0;
+}
+
+.audit-header-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
+}
+
+.info-group label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+.info-group p {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.info-group i {
+    color: #82b3a4;
+    margin-right: 5px;
+}
+
+.audit-comparison-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-qtd {
+    background: #14b8a6;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.audit-table-container {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.audit-diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.audit-diff-table th {
+    padding: 12px 15px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.audit-diff-table td {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    word-break: break-word;
+}
+
+.audit-diff-table tr:last-child td {
+    border-bottom: none;
+}
+
+.td-campo {
+    font-weight: 700;
+    color: #475569;
+    background: #f8fafc;
+}
+
+.td-antigo {
+    color: #c53030;
+    text-decoration: line-through;
+}
+
+.td-novo {
+    color: #276749;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .audit-header-info {
+        grid-template-columns: 1fr;
+    }
+}

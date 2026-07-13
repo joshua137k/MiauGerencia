@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Calendário</title>
+    <link rel="stylesheet" href="../main.css">
+    <link rel="stylesheet" href="calendario.css">
+    <link rel="stylesheet" href="/miau/versao1/static/modals.css">
+    <link rel="stylesheet" href="/miau/versao1/static/select.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="https://quatropatasefocinhos.pt/wp-content/uploads/2022/09/favicon-32x32-1.png" sizes="192x192">
+
+    <style>
+.search-results-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10005; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: none;
+}
+
+.autocomplete-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.autocomplete-item:hover {
+    background-color: #eef7f5; 
+    color: #82b3a4;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+    </style>
+
+</head>
+
+<body>
+    <div id="sidePanelDia" class="side-panel">
+        <div class="side-panel-header">
+            <div>
+                <h3 id="panel-data-titulo">Data Selecionada</h3>
+                <p id="panel-data-subtitulo">Eventos agendados</p>
+            </div>
+            <button class="btn-close-side" onclick="fecharSidePanel()">&times;</button>
+        </div>
+        <div id="panel-eventos-list" class="side-panel-content"></div>
+        <div class="side-panel-footer">
+            <button class="btn-add-event" style="width: 100%;" onclick="fecharSidePanel(); abrirModalEvento()">+ Novo Evento</button>
+        </div>
+    </div>
+
+    <div id="panelOverlay" class="panel-overlay" onclick="fecharSidePanel()"></div>
+
+    <div id="header"></div>
+    <section class="page-banner">
+        <h2>CALENDÁRIO</h2>
+    </section>
+
+    <main class="content-container">
+        <nav class="breadcrumb">
+            <a href="/miau/versao1">Painel de Controlo</a> <span class="arrow">→</span> <span class="current">Calendário</span>
+        </nav>
+
+        <div class="section-header">
+            <h1>Calendário</h1>
+            <p>Consulte e acompanhe os eventos, marcações e atividades programadas.</p>
+        </div>
+
+
+        <div class="calendar-controls">
+            <div class="month-selector">
+                <button class="btn-nav" onclick="changeMonth(-1)"><i class="fa fa-chevron-left"></i></button>
+                <h2 id="current-month-display">---</h2>
+                <button class="btn-nav" onclick="changeMonth(1)"><i class="fa fa-chevron-right"></i></button>
+            </div>
+            <button class="btn-add-event" onclick="abrirModalEvento()">+ Novo Evento</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="events-agenda">
+            <h3>Agenda de Eventos</h3>
+            <div id="agenda-list"></div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+    <div><a id="scrollUp" href="#"><i class="fa fa-angle-up"></i></a></div>
+
+    <script src="/miau/versao1/static/js/CustomSelect.js"></script>
+    <script src="/miau/versao1/static/js/insert.js"></script>
+    <script src="/miau/versao1/static/js/ModalManager.js"></script>
+    <script src="/miau/versao1/static/js/utils.js"></script>
+    <script src="calendario.js"></script>
+</body>
+</html>

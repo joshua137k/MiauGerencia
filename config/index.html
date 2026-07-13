@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Administração</title>
+    <link rel="stylesheet" href="../main.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="/miau/versao1/static/modals.css">
+    <link rel="stylesheet" href="/miau/versao1/static/tables.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <section class="page-banner">
+        <h2>PAINEL ADMINISTRATIVO</h2>
+    </section>
+
+    <main class="content-container">
+        <nav class="breadcrumb">
+            <a href="/miau/versao1">Painel</a> <span class="arrow">→</span>
+            <span class="current">Configurações</span>
+        </nav>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('permissoes')">
+                <i class="fa fa-shield-alt"></i> Permissões
+            </button>
+            <button class="tab-btn" onclick="switchTab('listas')">
+                <i class="fa fa-list-ul"></i> Listas e Opções
+            </button>
+        </div>
+
+        <div id="tab-permissoes" class="tab-content active">
+            <div class="admin-section-header">
+                <div class="header-text">
+                    <h1>Gestão de Acessos</h1>
+                    <p>Atribua permissões aos membros da equipa de forma visual.</p>
+                </div>
+
+                <button class="btn-add teal" onclick="abrirModalNovoGestor()">
+                    <i class="fa fa-user-plus"></i> Novo Gestor
+                </button>
+            </div>
+
+            <div class="user-permissions-grid" id="permissions-mosaic">
+            </div>
+        </div>
+
+        <div id="tab-listas" class="tab-content">
+            <div class="section-header">
+                <h1>Configuração de Menus</h1>
+                <p>Adicione ou remova opções dos campos de seleção (dropdowns) de toda a aplicação.</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-paw"></i>
+                        <h3>Animais: Espécies</h3>
+                    </div>
+                    <div class="tags-container" id="list-especie-animal"></div>
+                    <button class="btn-add-tag" onclick="abrirModalAddOpcao('Espécies de Animais', 'especie_animal')">+
+                        Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-arrows-alt-v"></i>
+                        <h3>Animais: Porte</h3>
+                    </div>
+                    <div class="tags-container" id="list-porte-animal"></div>
+                    <button class="btn-add-tag" onclick="abrirModalAddOpcao('Porte de Animais', 'porte_animal')">+
+                        Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-calendar-check"></i>
+                        <h3>Calendário: Tipos</h3>
+                    </div>
+                    <div class="tags-container" id="list-tipo-evento"></div>
+                    <button class="btn-add-tag" onclick="abrirModalAddOpcao('Tipos de Evento', 'tipo_evento')">+
+                        Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-hands-helping"></i>
+                        <h3>Voluntários: Funções</h3>
+                    </div>
+                    <div class="tags-container" id="list-funcoes-voluntarios"></div>
+                    <button class="btn-add-tag"
+                        onclick="abrirModalAddOpcao('Funções de Voluntários', 'funcao_voluntario')">+ Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-user-tag"></i>
+                        <h3>Voluntários: Estados</h3>
+                    </div>
+                    <div class="tags-container" id="list-estado-voluntario"></div>
+                    <button class="btn-add-tag"
+                        onclick="abrirModalAddOpcao('Estados de Voluntários', 'estado_voluntario')">+ Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-box"></i>
+                        <h3>Inventário: Categorias</h3>
+                    </div>
+                    <div class="tags-container" id="list-categorias-inventario"></div>
+                    <button class="btn-add-tag"
+                        onclick="abrirModalAddOpcao('Categorias de Inventário', 'categoria_inventario')">+
+                        Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-balance-scale"></i>
+                        <h3>Inventário: Unidades</h3>
+                    </div>
+                    <div class="tags-container" id="list-unidade-inventario"></div>
+                    <button class="btn-add-tag"
+                        onclick="abrirModalAddOpcao('Unidades de Medida', 'unidade_inventario')">+ Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-stethoscope"></i>
+                        <h3>Medicina: Procedimentos</h3>
+                    </div>
+                    <div class="tags-container" id="list-procedimentos-medicos"></div>
+                    <button class="btn-add-tag"
+                        onclick="abrirModalAddOpcao('Procedimentos Médicos', 'procedimento_medico')">+
+                        Adicionar</button>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-head"><i class="fa fa-money-bill-wave"></i>
+                        <h3>Balancete: Categorias</h3>
+                    </div>
+                    <div class="tags-container" id="list-categoria-balancete"></div>
+                    <button class="btn-add-tag"
+                        onclick="abrirModalAddOpcao('Categorias Financeiras', 'categoria_balancete')">+
+                        Adicionar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/miau/versao1/static/js/ModalManager.js"></script>
+    <script src="/miau/versao1/static/js/TableManager.js"></script>
+    <script src="/miau/versao1/static/js/CustomSelect.js"></script>
+    <script src="/miau/versao1/static/js/utils.js"></script>
+    <script src="admin.js"></script>
+    <script src="/miau/versao1/static/js/insert.js"></script>
+</body>
+
+</html>

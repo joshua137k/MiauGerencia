@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patapp - Painel de Controlo</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" href="https://quatropatasefocinhos.pt/wp-content/uploads/2022/09/favicon-32x32-1.png"
+        sizes="192x192">
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <section class="page-banner">
+        <h2>PAINEL DE CONTROLO</h2>
+    </section>
+
+    <section class="dashboard-stats-grid">
+        <div class="stats-container">
+
+            <div class="kpi-mini-grid">
+                <div class="kpi-box">
+                    <div class="kpi-icon brown"><i class="fa fa-paw"></i></div>
+                    <div class="kpi-content">
+                        <span class="v" id="kpi-animais">0</span>
+                        <span class="l">Animais</span>
+                    </div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-icon green-vibrant"><i class="fa fa-check-double"></i></div>
+                    <div class="kpi-content">
+                        <span class="v" id="kpi-adocoes">0</span>
+                        <span class="l">Adoções (Mês)</span>
+                    </div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-icon orange-vibrant"><i class="fa fa-syringe"></i></div>
+                    <div class="kpi-content">
+                        <span class="v" id="kpi-vacinas">0</span>
+                        <span class="l">Vacinas Pendentes</span>
+                    </div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-icon red-vibrant"><i class="fa fa-exclamation-triangle"></i></div>
+                    <div class="kpi-content">
+                        <span class="v" id="kpi-stock">0</span>
+                        <span class="l">Rutura de Stock</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget-main calendar-widget">
+                <div class="widget-header">
+                    <h5 id="cal-month-name">Fevereiro 2026</h5>
+                </div>
+                <div class="mini-calendar-grid" id="mini-cal-grid">
+                </div>
+                <div class="mini-agenda" id="mini-agenda">
+                    <h6>Próximos Eventos</h6>
+                </div>
+            </div>
+
+            <div class="widget-main finance-widget">
+                <div class="balance-info">
+                    <span class="l">Saldo Geral</span>
+                    <div class="balance-row">
+                        <h2 id="balance-value">0,00 €</h2>
+                        <button class="btn-eye" onclick="toggleFinancePrivacy()"><i class="fa fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="finance-table-wrapper">
+                    <h6>Últimas Transações</h6>
+                    <table class="mini-table">
+                        <tbody id="dash-finance-list">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <main class="grid-container">
+
+        <a href="animais" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle teal-bg">
+                    <span class="placeholder-icon">🐶</span>
+                </div>
+                <div class="card-text">
+                    <h3>Animais</h3>
+                    <p>Registo dos Animais</p>
+                    <p>Perfil Completo do Animal</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="doacoes" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle orange-bg">
+                    <span class="placeholder-icon">❤️</span>
+                </div>
+                <div class="card-text">
+                    <h3>Doações</h3>
+                    <p>Doações de bens</p>
+                    <p>Doações monetárias</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="calendario" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle teal-bg">
+                    <span class="placeholder-icon">📅</span>
+                </div>
+                <div class="card-text">
+                    <h3>Calendário</h3>
+                    <p>Eventos</p>
+                    <p>Atividades</p>
+                    <p>Tabela semanal</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="inventario" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle orange-bg">
+                    <span class="placeholder-icon">📋</span>
+                </div>
+                <div class="card-text">
+                    <h3>Inventário</h3>
+                    <p>Registo de material</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="socios" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle teal-bg">
+                    <span class="placeholder-icon">👥</span>
+                </div>
+                <div class="card-text">
+                    <h3>Sócios</h3>
+                    <p>Registo de Sócios</p>
+                    <p>Dados do Sócio</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="voluntarios" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle orange-bg">
+                    <span class="placeholder-icon">🙋</span>
+                </div>
+                <div class="card-text">
+                    <h3>Voluntários</h3>
+                    <p>Registo dos voluntários</p>
+                    <p>Informações base</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="medicina" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle teal-bg">
+                    <span class="placeholder-icon">⚕️</span>
+                </div>
+                <div class="card-text">
+                    <h3>Medicina</h3>
+                    <p>Esterilizações</p>
+                    <p>Vacinações</p>
+                    <p>Desparasitações</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="balancete" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle orange-bg">
+                    <span class="placeholder-icon">💰</span>
+                </div>
+                <div class="card-text">
+                    <h3>Balancete</h3>
+                    <p>Receitas</p>
+                    <p>Despesas</p>
+                    <p>Apuramento de Contas</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="padrinhos" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle teal-bg">
+                    <span class="placeholder-icon">👨‍👩‍👧</span>
+                </div>
+                <div class="card-text">
+                    <h3>Padrinhos</h3>
+                    <p>Registo de Apadrinhamentos</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="comunidade" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle orange-bg">
+                    <span class="placeholder-icon">👥</span>
+                </div>
+                <div class="card-text">
+                    <h3>Comunidade</h3>
+                    <p>Base de Contactos</p>
+                    <p>Listagem Geral</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="auditoria" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle teal-bg">
+                    <span class="placeholder-icon">🔍</span>
+                </div>
+                <div class="card-text">
+                    <h3>Auditoria</h3>
+                    <p>Histórico de Alterações</p>
+                    <p>Logs do Sistema</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="config" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <div class="icon-circle orange-bg">
+                    <span class="placeholder-icon">⚙️</span>
+                </div>
+                <div class="card-text">
+                    <h3>Configurações</h3>
+                    <p>Permissões de Acesso</p>
+                    <p>Opções de Admin</p>
+                </div>
+            </div>
+        </a>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <div><a id="scrollUp" href="#"><i class="fa fa-angle-up"></i></a></div>
+
+    <script src="static/js/insert.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initDashboard();
+        });
+
+        async function initDashboard() {
+            try {
+                const response = await fetch('api.php');
+                const data = await response.json();
+
+                document.getElementById('kpi-animais').innerText = data.total_animais || 0;
+                document.getElementById('kpi-adocoes').innerText = data.total_adocoes || 0;
+                document.getElementById('kpi-vacinas').innerText = data.vacinas_pendentes || 0;
+                document.getElementById('kpi-stock').innerText = data.rutura_stock || 0;
+
+                document.getElementById('balance-value').innerText = data.saldo || "0,00 €";
+                const financeBody = document.getElementById('dash-finance-list');
+
+                if (data.transacoes && data.transacoes.length > 0) {
+                    financeBody.innerHTML = data.transacoes.map(t => `
+                        <tr>
+                            <td>${t.descricao}</td>
+                            <td class="${t.tipo === 'Receita' ? 'pos' : 'neg'}">
+                                ${t.tipo === 'Receita' ? '+' : '-'} ${t.valor} €
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    financeBody.innerHTML = '<tr><td colspan="2" style="text-align:center; font-size:0.8rem; color:#999;">Sem transações recentes</td></tr>';
+                }
+
+                renderMiniCalendar(data.calendario_eventos || []);
+
+                renderMiniAgenda(data.calendario_eventos || []);
+
+                if (data.permissoes) {
+                    aplicarAcessos(data.permissoes);
+                }
+
+            } catch (e) {
+                console.error("Erro ao carregar o dashboard:", e);
+            }
+        }
+
+
+
+        function aplicarAcessos(permissoes) {
+            console.log(permissoes);
+            const modulos = [
+                'animais', 'doacoes', 'calendario', 'inventario',
+                'socios', 'voluntarios', 'medicina', 'balancete',
+                'padrinhos', 'comunidade', 'auditoria', 'config'
+            ];
+
+            modulos.forEach(m => {
+
+                const linkElement = document.querySelector(`a[href*="${m}"]`);
+
+                if (linkElement) {
+                    const card = linkElement.querySelector('.card');
+
+                    if (permissoes[m] != 1) {
+                        linkElement.style.pointerEvents = 'none'; 
+                        card.classList.add('locked'); 
+                    } else {
+                        linkElement.style.pointerEvents = 'auto';
+                        card.classList.remove('locked');
+                    }
+                }
+            });
+
+            if (permissoes['balancete'] != 1) {
+                const widgetFin = document.querySelector('.finance-widget');
+                if (widgetFin) {
+                    widgetFin.classList.add('widget-locked');
+                    document.getElementById('balance-value').innerText = "**** €";
+                }
+            }
+        }
+
+        function renderMiniCalendar(eventos) {
+            const grid = document.getElementById('mini-cal-grid');
+            if (!grid) return;
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+
+            grid.innerHTML = '<div class="wd">D</div><div class="wd">S</div><div class="wd">T</div><div class="wd">Q</div><div class="wd">Q</div><div class="wd">S</div><div class="wd">S</div>';
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) {
+                grid.innerHTML += '<div class="day empty"></div>';
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const diaFormatado = String(day).padStart(2, '0');
+                const mesFormatado = String(month + 1).padStart(2, '0');
+                const dateStr = `${year}-${mesFormatado}-${diaFormatado}`;
+
+                const temEvento = eventos.some(e => e.data_evento === dateStr);
+                const isToday = day === now.getDate() && month === new Date().getMonth();
+
+                grid.innerHTML += `
+            <div class="day ${isToday ? 'current' : ''}">
+                <span class="num">${day}</span>
+                ${temEvento ? '<span class="dot"></span>' : ''}
+            </div>
+        `;
+            }
+        }
+
+        function renderMiniAgenda(eventos) {
+            const agendaContainer = document.getElementById('mini-agenda');
+            if (!agendaContainer) return;
+
+            const hoje = new Date().toISOString().split('T')[0];
+            let html = '<h6>Próximos Eventos</h6>'; 
+
+            if (eventos && eventos.length > 0) {
+                const futuros = eventos
+                    .filter(e => e.data_evento >= hoje)
+                    .sort((a, b) => new Date(a.data_evento) - new Date(b.data_evento))
+                    .slice(0, 3); 
+
+                if (futuros.length > 0) {
+                    futuros.forEach(e => {
+                        html += gerarHtmlEvento(e, false);
+                    });
+                } else {
+                    html += '<p style="font-size:0.8rem; color:#999; margin: 10px 0;">Não há eventos agendados para os próximos dias.</p>';
+                }
+            } else {
+                html += '<p style="font-size:0.8rem; color:#999; margin-top:10px;">Não há eventos agendados.</p>';
+            }
+
+            agendaContainer.innerHTML = html;
+        }
+
+        function gerarHtmlEvento(e, isPassado) {
+            const dataParts = e.data_evento.split('-');
+            const dataFormatada = `${dataParts[2]}/${dataParts[1]}`;
+            const titulo = e.titulo || "Sem título";
+            const hora = e.hora_evento ? e.hora_evento.substring(0, 5) : "--:--";
+
+            const bgColor = isPassado ? '#f5f5f5' : '#eef7f5';
+            const textColor = isPassado ? '#999' : '#82B3A4';
+            const titleColor = isPassado ? '#777' : '#333';
+
+            return `
+        <div class="agenda-item" style="display: flex; gap: 10px; margin-top: 10px; align-items: center; opacity: ${isPassado ? '0.8' : '1'}">
+            <div style="background: ${bgColor}; color: ${textColor}; padding: 5px 8px; border-radius: 8px; font-weight: bold; font-size: 0.75rem; min-width: 85px; text-align: center;">
+                ${dataFormatada} - ${hora}
+            </div>
+            <div style="font-size: 0.85rem; color: ${titleColor}; font-weight: 500;">
+                ${titulo}
+            </div>
+        </div>
+    `;
+        }
+
+        function toggleFinancePrivacy() {
+            const val = document.getElementById('balance-value');
+            val.classList.toggle('balance-hidden');
+        }
+    </script>
+
+</body>
+
+</html>

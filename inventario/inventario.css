@@ -1,0 +1,262 @@
+.data-table tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #fff;
+}
+
+.data-table td {
+    font-size: .95rem;
+    padding: 15px;
+    vertical-align: middle;
+    color: #555;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 40px;
+    min-height: 60vh;
+}
+
+.banner-orange {
+    background-color: #c86f45;
+    padding: 25px 0;
+    text-align: center;
+    width: 100%;
+}
+
+.banner-orange h2 {
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+
+
+.tools-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 15px;
+    align-items: center;
+}
+
+.search-box {
+    flex: 2;
+    position: relative;
+}
+
+.filter-box select,.search-box input {
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+}
+
+.search-box input {
+    padding: 10px 15px 10px 35px;
+    outline: 0;
+}
+
+.search-box .fa-search {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.filter-box {
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-box select {
+    padding: 10px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.btn-add-item {
+    background-color: #c86f45;
+    color: #fff;
+    border: 0;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.btn-add-item:hover {
+    background-color: #b05e3b;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 40px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 2px solid #eee;
+    color: #333;
+}
+
+.cat-badge {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.cat-badge.food {
+    background-color: #fff3e0;
+    color: #ef6c00;
+}
+
+.cat-badge.clean {
+    background-color: #e0f7fa;
+    color: #00838f;
+}
+
+.cat-badge.med {
+    background-color: #fce4ec;
+    color: #ad1457;
+}
+
+.stock-status {
+    font-weight: 700;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stock-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.stock-status.ok {
+    color: #2e7d32;
+}
+
+.stock-status.ok::before {
+    background-color: #2e7d32;
+}
+
+.stock-status.low {
+    color: #f9a825;
+}
+
+.stock-status.low::before {
+    background-color: #f9a825;
+}
+
+.stock-status.critical {
+    color: #c62828;
+}
+
+.stock-status.critical::before {
+    background-color: #c62828;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-mini {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    justify-content: center;
+    transition: .2s;
+}
+
+.btn-mini.edit {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.btn-mini.edit:hover {
+    background-color: #d6d6d6;
+}
+
+.btn-mini.delete {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+.btn-mini.delete:hover {
+    background-color: #ffcdd2;
+}
+
+.btn-mini,.page-dot,.pagination-area {
+    display: flex;
+    align-items: center;
+}
+
+.pagination-area {
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.page-dot {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid #eee;
+}
+
+.page-dot.active-orange {
+    background-color: #c86f45;
+    color: #fff;
+    border-color: #c86f45;
+}
+
+
+
+
+
+@media (max-width:768px) {
+    .tools-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-add-item,.filter-box,.search-box {
+        width: 100%;
+    }
+}
+
+
+
+
